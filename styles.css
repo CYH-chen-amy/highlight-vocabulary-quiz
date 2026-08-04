@@ -1,26 +1,26 @@
 @font-face {
   font-family: "Quiz Pearl";
-  src: url("/fonts/quiz2-pearl-regular.woff2") format("woff2");
+  src: url("./fonts/quiz2-pearl-regular.woff2") format("woff2");
   font-display: swap;
 }
 
 @font-face {
   font-family: "Quiz GenSen";
-  src: url("/fonts/quiz2-gensen-rounded-regular.woff2") format("woff2");
+  src: url("./fonts/quiz2-gensen-rounded-regular.woff2") format("woff2");
   font-display: swap;
   font-weight: 400;
 }
 
 @font-face {
   font-family: "Quiz GenSen";
-  src: url("/fonts/quiz2-gensen-rounded-bold.woff2") format("woff2");
+  src: url("./fonts/quiz2-gensen-rounded-bold.woff2") format("woff2");
   font-display: swap;
   font-weight: 700;
 }
 
 @font-face {
   font-family: "Quiz Baloo";
-  src: url("/fonts/quiz2-baloo-variable.woff2") format("woff2");
+  src: url("./fonts/quiz2-baloo-variable.woff2") format("woff2");
   font-display: swap;
   font-weight: 400 800;
 }
