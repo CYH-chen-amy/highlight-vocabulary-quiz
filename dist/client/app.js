@@ -187,7 +187,7 @@ window.addEventListener("keydown", (event) => {
   else if (selected !== null && event.key === "Enter") nextQuestion();
 });
 
-fetch("/quiz-data.json")
+fetch("./quiz-data.json")
   .then((response) => response.json())
   .then((data) => { vocabulary = data; renderIntro(); })
   .catch(() => { stage.innerHTML = '<section class="intro-card"><h1>題庫載入失敗，請重新整理頁面。</h1></section>'; });
