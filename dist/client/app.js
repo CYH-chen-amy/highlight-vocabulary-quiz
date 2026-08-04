@@ -1,5 +1,6 @@
 const stage = document.querySelector("#stage");
 let vocabulary = [];
+let distractorSets = {};
 let questions = [];
 let index = 0;
 let selected = null;
@@ -26,11 +27,21 @@ function escapeHtml(value) {
 
 function buildQuestions() {
   return shuffle(vocabulary).map((item) => {
-    const distractors = shuffle(
+    const configured = distractorSets[item.english] || [];
+    const fallback = shuffle(
       vocabulary.filter((candidate) =>
         candidate.english !== item.english && candidate.chinese !== item.chinese),
-    ).slice(0, 3).map((candidate) => candidate.english);
-    return { ...item, options: shuffle([item.english, ...distractors]) };
+    ).slice(0, 3).map((candidate) => [candidate.english, candidate.chinese]);
+    const distractors = configured.length === 3 ? configured : fallback;
+    const optionMeanings = Object.fromEntries([
+      [item.english, item.chinese],
+      ...distractors,
+    ]);
+    return {
+      ...item,
+      options: shuffle([item.english, ...distractors.map(([english]) => english)]),
+      optionMeanings,
+    };
   });
 }
 
@@ -127,7 +138,6 @@ function answer(optionIndex) {
     }
   });
 
-  const meanings = new Map(vocabulary.map((item) => [item.english, item.chinese]));
   document.querySelector("#feedback-slot").innerHTML = `
     <div class="feedback ${correct ? "feedback-correct" : "feedback-wrong"}" role="status">
       <div class="feedback-heading">
@@ -135,7 +145,7 @@ function answer(optionIndex) {
         <div><strong>${correct ? "答對了！" : "答錯了"}</strong>${correct ? "" : `<p>正確答案是 <b>${escapeHtml(question.english)}</b></p>`}</div>
       </div>
       <div class="meaning-list">
-        ${question.options.map((option) => `<p class="${option === question.english ? "answer-meaning" : ""}"><span>${escapeHtml(option)}</span><span>${escapeHtml(meanings.get(option))}</span></p>`).join("")}
+        ${question.options.map((option) => `<p class="${option === question.english ? "answer-meaning" : ""}"><span>${escapeHtml(option)}</span><span>${escapeHtml(question.optionMeanings[option] ?? "")}</span></p>`).join("")}
       </div>
       <button class="next-button" id="next-button">${index === questions.length - 1 ? "查看成績" : "下一題"} <span aria-hidden="true">→</span></button>
     </div>`;
@@ -187,7 +197,13 @@ window.addEventListener("keydown", (event) => {
   else if (selected !== null && event.key === "Enter") nextQuestion();
 });
 
-fetch("./quiz-data.json")
-  .then((response) => response.json())
-  .then((data) => { vocabulary = data; renderIntro(); })
+Promise.all([
+  fetch("./quiz-data.json").then((response) => response.json()),
+  fetch("./quiz-distractors.json").then((response) => response.json()),
+])
+  .then(([data, customDistractors]) => {
+    vocabulary = data;
+    distractorSets = customDistractors;
+    renderIntro();
+  })
   .catch(() => { stage.innerHTML = '<section class="intro-card"><h1>題庫載入失敗，請重新整理頁面。</h1></section>'; });
