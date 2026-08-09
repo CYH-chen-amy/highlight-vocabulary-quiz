@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="description" content="螢光筆單字測驗的老師用 217 題題目總覽。" />
+    <title>全部題目總覽｜螢光筆單字測驗</title>
+    <link rel="icon" href="./favicon.svg" />
+    <link rel="stylesheet" href="./review.css" />
+    <script src="./review.js" defer></script>
+  </head>
+  <body>
+    <main class="review-shell">
+      <header class="review-header">
+        <a class="back-link" href="./">← 回到學生測驗</a>
+        <div class="brand-line">
+          <span class="brand-mark" aria-hidden="true">V</span>
+          <div>
+            <p class="eyebrow">TEACHER REVIEW</p>
+            <p class="subtitle">老師用・全部題目總覽</p>
+          </div>
+        </div>
+        <div class="title-row">
+          <div>
+            <span class="highlighter-label">全部題目與選項</span>
+            <h1>一次檢查每一題</h1>
+            <p>正確答案以綠色標示，另外列出三個相近的錯誤選項與中文解釋。</p>
+          </div>
+          <div class="total-badge"><strong id="total-count">—</strong><span>題</span></div>
+        </div>
+      </header>
+
+      <section class="review-toolbar" aria-label="題目搜尋">
+        <label for="search-input">搜尋題目或選項</label>
+        <div class="search-row">
+          <input id="search-input" type="search" placeholder="輸入中文或英文，例如：文化衝擊" autocomplete="off" />
+          <span id="visible-count" aria-live="polite">載入中…</span>
+        </div>
+      </section>
+
+      <section id="question-list" class="question-list" aria-live="polite"></section>
+      <p id="empty-state" class="empty-state" hidden>找不到符合的題目，請換一個關鍵字。</p>
+
+      <footer>VOCAB HIGHLIGHT・TEACHER REVIEW</footer>
+    </main>
+  </body>
+</html>
